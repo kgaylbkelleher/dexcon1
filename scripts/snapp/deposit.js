@@ -1,5 +1,5 @@
 const SnappAuction = artifacts.require("SnappAuction")
-const ERC20Mintable = artifacts.require("ERC20Mintable.sol")
+const ERC20 = artifacts.require("ERC20.sol")
 const { getArgumentsHelper } = require("../script_utilities.js")
 
 const zero_address = 0x0
@@ -24,7 +24,7 @@ module.exports = async (callback) => {
       callback(`Error: No token registered at index ${tokenId}`)
     }
 
-    const token = await ERC20Mintable.at(token_address)
+    const token = await ERC20.at(token_address)
     const depositor_balance = (await token.balanceOf.call(depositor))
     if (depositor_balance.lt(amount)) {
       callback(`Error: Depositor has insufficient balance ${depositor_balance} < ${amount}.`)
